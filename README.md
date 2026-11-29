@@ -41,7 +41,13 @@ ledger log branch switch try-shorter
 ledger status                                 # location, tip, recent runs, nudges
 ```
 
-See [docs/demo.txt](docs/demo.txt) (and docs/demo.gif if present).
+## Demo
+
+A recorded session of `init`, `track`, `log`, `diff`, `branch`, and `status`:
+
+![Ledger v0.1 terminal demo](docs/demo.gif)
+
+Plain transcript: [docs/demo.txt](docs/demo.txt). The script behind the recording is [docs/demo.sh](docs/demo.sh).
 
 ## Command reference
 

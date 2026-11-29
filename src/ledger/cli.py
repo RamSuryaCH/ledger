@@ -17,7 +17,7 @@ from rich.table import Table
 from . import __version__, config, logstore, notify, track
 from .dates import today_local
 from .errors import LedgerError
-from .paths import global_home, resolve_data_root
+from .paths import display_path, global_home, resolve_data_root
 
 CONTEXT = {"help_option_names": ["-h", "--help"]}
 PAGER_LINE_THRESHOLD = 40
@@ -169,10 +169,10 @@ def init(
     """Create a ledger in the current directory, or the home ledger with --global."""
     root = global_home() if global_ else Path.cwd() / ".ledger"
     if root.exists():
-        typer.echo(f"Ledger already exists at {root}")
+        typer.echo(f"Ledger already exists at {display_path(root)}")
         return
     config.init_layout(root)
-    typer.echo(f"Initialized ledger at {root}")
+    typer.echo(f"Initialized ledger at {display_path(root)}")
 
 
 @app.command()
@@ -183,7 +183,7 @@ def status() -> None:
     cfg = config.load(root)
     branch = logstore.current_branch(root)
     tip = logstore.read_ref(root, branch)
-    typer.echo(f"Data root: {root}")
+    typer.echo(f"Data root: {display_path(root)}")
     typer.echo(f"Branch:    {branch}")
     typer.echo(f"Tip:       {tip[:12] if tip else '(no runs yet)'}")
     typer.echo("")

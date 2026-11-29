@@ -1,11 +1,17 @@
+# Ledger v0.1 — track deadlines and log agent runs, all on your machine
+
 $ ledger init
 Initialized ledger at ~/grants/.ledger
+
 $ ledger track add "Grant application" --due 2026-12-04 --kind application
 Added #1: Grant application
+
 $ ledger track add "Conference talk CFP" --due 2026-12-02
 Added #2: Conference talk CFP
+
 $ ledger track add "Lab residency form" --due 2027-03-01
 Added #3: Lab residency form
+
 $ ledger track list
 ┏━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┓
 ┃ id ┃ due        ┃ kind        ┃ status ┃ title               ┃
@@ -14,26 +20,34 @@ $ ledger track list
 │  1 │ 2026-12-04 │ application │ open   │ Grant application   │
 │  3 │ 2027-03-01 │ deadline    │ open   │ Lab residency form  │
 └────┴────────────┴─────────────┴────────┴─────────────────────┘
+
 $ printf "Draft budget table\n" > budget.md
+
+$ printf "Added a 3-year table with personnel and travel.\n" > answer.md
+
 $ ledger log record --prompt "Draft the budget table" --output-file answer.md --files budget.md
-Recorded 1de6ff0952d9 on main
-1de6ff0952d912c17c80d329c81f97907e47dd40934efce17a6f068551d1d56e
+Recorded 34e68e27ba2c on main
+34e68e27ba2ce29b71aeb1c9b2ad2ee2510f4218deddcfb865d94e98ea6c4f82
+
 $ printf "Revised budget table, travel cut to one trip\n" > budget.md
+
 $ ledger log record --prompt "Tighten the budget and cut travel" --output "Cut travel to one trip per year." --files budget.md
-Recorded b214eab6730a on main
-b214eab6730a354d9e1b16798870c2ec1818e0c6077641600201071623a74748
+Recorded a6ad2b691843 on main
+a6ad2b69184381422ab8d75e5d7006df8f6d5b242b4519b1cf8336e58df2d775
+
 $ ledger log
       hash          timestamp             parent        files  prompt
-HEAD  b214eab6730a  2026-11-29T13:18:10Z  1de6ff0952d9      1  Tighten the budget and cut travel
-      1de6ff0952d9  2026-11-29T13:18:09Z  -                 1  Draft the budget table
-$ ledger log diff 1de6ff0952d9 b214eab6730a
---- 1de6ff0952d9:prompt
-+++ b214eab6730a:prompt
+HEAD  a6ad2b691843  2026-11-29T13:23:46Z  34e68e27ba2c      1  Tighten the budget and cut travel
+      34e68e27ba2c  2026-11-29T13:23:39Z  -                 1  Draft the budget table
+
+$ ledger log diff 34e68e27ba2c a6ad2b691843
+--- 34e68e27ba2c:prompt
++++ a6ad2b691843:prompt
 @@ -1 +1 @@
 -Draft the budget table
 +Tighten the budget and cut travel
---- 1de6ff0952d9:output
-+++ b214eab6730a:output
+--- 34e68e27ba2c:output
++++ a6ad2b691843:output
 @@ -1 +1 @@
 -Added a 3-year table with personnel and travel.
 +Cut travel to one trip per year.
@@ -42,21 +56,25 @@ $ ledger log diff 1de6ff0952d9 b214eab6730a
 @@ -1 +1 @@
 -Draft budget table
 +Revised budget table, travel cut to one trip
+
 $ ledger track nudge --lead-days 3 --no-notify
   #2  2026-12-02  due in 3 day(s)  Conference talk CFP
+
 $ ledger log branch create try-shorter
 Created branch try-shorter
+
 $ ledger log branch list
-* main  b214eab6730a
-  try-shorter  b214eab6730a
+* main  a6ad2b691843
+  try-shorter  a6ad2b691843
+
 $ ledger status
 Data root: ~/grants/.ledger
 Branch:    main
-Tip:       b214eab6730a
+Tip:       a6ad2b691843
 
 Recent runs:
-  b214eab6730a  2026-11-29T13:18:10Z  Tighten the budget and cut travel
-  1de6ff0952d9  2026-11-29T13:18:09Z  Draft the budget table
+  a6ad2b691843  2026-11-29T13:23:46Z  Tighten the budget and cut travel
+  34e68e27ba2c  2026-11-29T13:23:39Z  Draft the budget table
 
 Open items:
   #2  2026-12-02  Conference talk CFP

@@ -162,3 +162,18 @@ def test_prefix_too_short_or_not_hex(project):
         objects.resolve_prefix(project, "abc")
     with pytest.raises(LedgerError, match="not a hash"):
         objects.resolve_prefix(project, "zzzz")
+
+
+def test_display_path_uses_tilde(tmp_path, monkeypatch):
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    assert paths.display_path(tmp_path) == "~"
+    assert paths.display_path(tmp_path / "grants" / ".ledger") == "~/grants/.ledger"
+
+
+def test_init_prints_home_relative_path(run, tmp_path, monkeypatch):
+    grants = tmp_path / "home" / "grants"
+    grants.mkdir()
+    monkeypatch.chdir(grants)
+    result = run("init")
+    assert result.exit_code == 0, result.output
+    assert "Initialized ledger at ~/grants/.ledger" in result.output

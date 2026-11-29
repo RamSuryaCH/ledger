@@ -60,3 +60,15 @@ def atomic_write_bytes(path: Path, data: bytes) -> None:
         except OSError:
             pass
         raise
+
+
+def display_path(path: Path) -> str:
+    """Return path with $HOME (or the current home) written as ~."""
+    resolved = Path(path).expanduser()
+    home = Path.home()
+    try:
+        relative = resolved.relative_to(home)
+    except ValueError:
+        return str(path)
+    return "~" if str(relative) == "." else f"~/{relative.as_posix()}"
+
