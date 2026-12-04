@@ -6,8 +6,6 @@ entry: the prompt, the output, and a snapshot of the files that changed. Runs
 form a history with branches, and you can diff any two runs. Everything stays
 on your machine. Ledger makes no network calls.
 
-Off Campus code: PXKN2X
-
 ## Install
 
 Requires Python 3.10 or newer. macOS is the primary target. Linux works too.
